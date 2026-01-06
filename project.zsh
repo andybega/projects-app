@@ -18,6 +18,7 @@ open_project() {
         exit 1
     fi
     
+    local name=$(echo "$project_info" | cut -d',' -f1)
     local directory=$(echo "$project_info" | cut -d',' -f2)
     local type=$(echo "$project_info" | cut -d',' -f3)
     
@@ -28,10 +29,10 @@ open_project() {
     
     case "$type" in
         vscode)
-            code "$directory"
+            code "$directory/$project_name.code-workspace"
             ;;
         rstudio)
-            open -a RStudio "$directory"
+            open -a RStudio "$directory/$project_name.Rproj"
             ;;
         *)
             echo "Unknown project type: $type"
